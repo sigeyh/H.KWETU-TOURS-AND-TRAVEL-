@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.KWETU Admin Dashboard</title>
+    <link rel="icon" type="image/png" href="WhatsApp_Image_2026-06-06_at_11.18.09-removebg-preview.png">
+    <link rel="stylesheet" href="main_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #f4f7f6; }
+        .admin-container { padding: 40px 5%; margin-top: 60px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tabs { display: flex; gap: 20px; margin-bottom: 30px; border-bottom: 2px solid #ddd; }
+        .tab-btn { padding: 10px 30px; border: none; background: none; cursor: pointer; font-weight: 600; opacity: 0.6; }
+        .tab-btn.active { opacity: 1; border-bottom: 3px solid var(--primary); color: var(--primary); }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+        .status-new { background: #e3f2fd; color: #1976d2; }
+        .status-contacted { background: #e8f5e9; color: #2e7d32; }
+        .actions i { cursor: pointer; margin-right: 15px; transition: 0.3s; }
+        .actions i:hover { color: var(--secondary); }
+        .modal-admin { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; overflow-y: auto; }
+        .modal-admin-content { background: white; margin: 50px auto; padding: 40px; border-radius: 20px; width: 90%; max-width: 800px; }
+        .admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-full { grid-column: 1 / -1; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+        .form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px; }
+    </style>
+</head>
+
+<body>
+    <header id="admin-nav" style="display: none; background: #fff; box-shadow: var(--shadow);">
+        <div class="logo">
+            <img src="WhatsApp_Image_2026-06-06_at_11.18.09-removebg-preview.png" alt="H.KWETU Logo" style="height: 50px;">
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <button id="logout-btn" class="btn-sm" style="background: var(--dark); color: white;">Logout</button>
+        </div>
+    </header>
+
+    <!-- Login Screen -->
+    <div id="auth-screen" style="height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('destination-diani.png'); background-size: cover;">
+        <div class="card" style="width: 100%; max-width: 400px; backdrop-filter: blur(10px); background: rgba(255,255,255,0.9);">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="WhatsApp_Image_2026-06-06_at_11.18.09-removebg-preview.png" style="height: 80px; margin-bottom: 10px;">
+                <h2>Admin Login</h2>
+            </div>
+            <form id="login-form">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+                <p id="login-error" style="color: red; margin-top: 15px; display: none; text-align: center;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="main-dashboard" class="admin-container" style="display: none;">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="packages">Tour Packages</button>
+            <button class="tab-btn" data-tab="bookings">Service Inquiries</button>
+            <button class="tab-btn" data-tab="settings">Site Settings</button>
+            <button class="btn-sm" id="seed-btn" style="margin-left: auto;">Seed Samples</button>
+        </div>
+
+        <div id="packages" class="tab-content active">
+            <div class="flex-between" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>Manage Tour Packages</h1>
+                <button class="btn" id="add-pkg-btn"><i class="fas fa-plus"></i> Add New Package</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>Tour Title</th><th>Location</th><th>Category</th><th>Price</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="tours-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="bookings" class="tab-content">
+            <div class="mb-20"><h1>Customer Inquiries</h1><p>New messages and booking requests from the website.</p></div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>Customer</th><th>Email</th><th>Destination</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="bookings-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <h3>Announcement Banner Control</h3>
+                <p>Manage the top offer/alert bar on the homepage.</p>
+                <form id="banner-form" class="admin-form">
+                    <div class="form-group form-full">
+                        <label>Banner Text</label>
+                        <input type="text" id="banner-text" placeholder="e.g., 20% Off All Diani Packages this June!">
+                    </div>
+                    <div class="form-group">
+                        <label>Banner Color</label>
+                        <input type="color" id="banner-color" style="height: 50px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="banner-status">
+                            <option value="active">Active (Visible)</option>
+                            <option value="inactive">Inactive (Hidden)</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Update Banner</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Tour Modal -->
+    <div id="admin-modal" class="modal-admin">
+        <div class="modal-admin-content">
+            <h2 id="modal-title">Add New Package</h2>
+            <form id="tour-form" class="admin-form">
+                <input type="hidden" id="tour-id">
+                <div class="form-group">
+                    <label>Tour Title</label>
+                    <input type="text" id="title" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="safari">Safari</option>
+                        <option value="beach">Beach</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="culture">Culture</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Main Image URL</label>
+                    <input type="text" id="image" required>
+                </div>
+                <div class="form-group form-full">
+                    <label>Gallery Images (Comma separated URLs)</label>
+                    <input type="text" id="gallery" placeholder="img1.jpg, img2.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="text" id="price" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration</label>
+                    <input type="text" id="duration" required>
+                </div>
+                <div class="form-group form-full">
+                    <label>What's Included (One per line)</label>
+                    <textarea id="inclusions" rows="3"></textarea>
+                </div>
+                <div class="form-group form-full">
+                    <label>What's Excluded (One per line)</label>
+                    <textarea id="exclusions" rows="3"></textarea>
+                </div>
+                <div class="form-group form-full">
+                    <label>Long Description</label>
+                    <textarea id="description" rows="5" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="close-modal-btn">Cancel</button>
+                    <button type="submit" class="btn">Save Package</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, auth, collection, addDoc, updateDoc, deleteDoc, doc, setDoc, onSnapshot, signInWithEmailAndPassword, onAuthStateChanged, signOut } from './firebase-config.js';
+
+        const authScreen = document.getElementById('auth-screen');
+        const mainNav = document.getElementById('admin-nav');
+        const mainDash = document.getElementById('main-dashboard');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+
+        // --- Auth Persistence ---
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                authScreen.style.display = 'none';
+                mainNav.style.display = 'flex';
+                mainDash.style.display = 'block';
+                initRealtimeListeners();
+            } else {
+                authScreen.style.display = 'flex';
+                mainNav.style.display = 'none';
+                mainDash.style.display = 'none';
+            }
+        });
+
+        // --- Login Logic ---
+        loginForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+            } catch (err) {
+                loginError.innerText = "Login Failed: " + err.message;
+                loginError.style.display = 'block';
+            }
+        };
+
+        document.getElementById('logout-btn').onclick = () => signOut(auth);
+
+        // --- Dashboard Logic ---
+        let tours = [];
+        let bookings = [];
+
+        function initRealtimeListeners() {
+            onSnapshot(collection(db, 'tours'), (snap) => {
+                tours = snap.docs.map(d => ({id: d.id, ...d.data()}));
+                renderTours();
+            });
+            onSnapshot(collection(db, 'bookings'), (snap) => {
+                bookings = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+                renderBookings();
+            });
+            onSnapshot(doc(db, 'settings', 'offers'), (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    document.getElementById('banner-text').value = data.text || '';
+                    document.getElementById('banner-color').value = data.color || '#F15A24';
+                    document.getElementById('banner-status').value = data.active ? 'active' : 'inactive';
+                }
+            });
+        }
+
+        function renderTours() {
+            const list = document.getElementById('tours-list');
+            list.innerHTML = tours.map(t => `
+                <tr>
+                    <td><strong>${t.title}</strong></td>
+                    <td>${t.location}</td>
+                    <td><span class="category-tag">${t.category}</span></td>
+                    <td>${t.price}</td>
+                    <td class="actions">
+                        <i class="fas fa-edit btn-edit" data-id="${t.id}"></i>
+                        <i class="fas fa-trash btn-delete" data-id="${t.id}"></i>
+                    </td>
+                </tr>
+            `).join('');
+            attachTourListeners();
+        }
+
+        function renderBookings() {
+            const list = document.getElementById('bookings-list');
+            list.innerHTML = bookings.map(b => `
+                <tr>
+                    <td><strong>${b.fullName}</strong></td>
+                    <td>${b.email}</td>
+                    <td>${b.destination || 'General'}</td>
+                    <td><span class="status-badge status-${b.status}">${b.status}</span></td>
+                    <td>${new Date(b.createdAt).toLocaleDateString()}</td>
+                    <td class="actions">
+                        <i class="fas fa-check contact-btn" data-id="${b.id}"></i>
+                        <i class="fas fa-trash booking-del-btn" data-id="${b.id}"></i>
+                    </td>
+                </tr>
+            `).join('');
+            attachBookingListeners();
+        }
+
+        function attachTourListeners() {
+            document.querySelectorAll('.btn-edit').forEach(b => b.onclick = () => window.editTour(b.dataset.id));
+            document.querySelectorAll('.btn-delete').forEach(b => b.onclick = () => window.deleteTour(b.dataset.id));
+        }
+
+        function attachBookingListeners() {
+            document.querySelectorAll('.contact-btn').forEach(b => b.onclick = () => window.markContacted(b.dataset.id));
+            document.querySelectorAll('.booking-del-btn').forEach(b => b.onclick = () => window.deleteBooking(b.dataset.id));
+        }
+
+        window.editTour = (id) => {
+            const t = tours.find(t => t.id === id);
+            document.getElementById('modal-title').innerText = 'Edit Package';
+            document.getElementById('tour-id').value = id;
+            document.getElementById('title').value = t.title || '';
+            document.getElementById('location').value = t.location || '';
+            document.getElementById('category').value = t.category || 'safari';
+            document.getElementById('price').value = t.price || '';
+            document.getElementById('duration').value = t.duration || '';
+            document.getElementById('image').value = t.image || '';
+            document.getElementById('gallery').value = t.gallery ? t.gallery.join(', ') : '';
+            document.getElementById('inclusions').value = t.inclusions ? t.inclusions.join('\n') : '';
+            document.getElementById('exclusions').value = t.exclusions ? t.exclusions.join('\n') : '';
+            document.getElementById('description').value = t.description || '';
+            document.getElementById('admin-modal').style.display = 'block';
+        };
+
+        window.deleteTour = async (id) => { if(confirm('Delete?')) await deleteDoc(doc(db,'tours',id)); };
+        window.markContacted = async (id) => { await updateDoc(doc(db,'bookings',id), {status:'contacted'}); };
+        window.deleteBooking = async (id) => { if(confirm('Delete?')) await deleteDoc(doc(db,'bookings',id)); };
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.tab-btn, .tab-content').forEach(el => el.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            };
+        });
+
+        document.getElementById('add-pkg-btn').onclick = () => {
+            document.getElementById('modal-title').innerText = 'Add New Package';
+            document.getElementById('tour-form').reset();
+            document.getElementById('tour-id').value = '';
+            document.getElementById('admin-modal').style.display = 'block';
+        };
+
+        document.getElementById('close-modal-btn').onclick = () => document.getElementById('admin-modal').style.display = 'none';
+
+        document.getElementById('tour-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('tour-id').value;
+            const data = {
+                title: document.getElementById('title').value,
+                location: document.getElementById('location').value,
+                category: document.getElementById('category').value,
+                price: document.getElementById('price').value,
+                duration: document.getElementById('duration').value,
+                image: document.getElementById('image').value,
+                gallery: document.getElementById('gallery').value.split(',').map(s => s.trim()).filter(s => s),
+                inclusions: document.getElementById('inclusions').value.split('\n').map(s => s.trim()).filter(s => s),
+                exclusions: document.getElementById('exclusions').value.split('\n').map(s => s.trim()).filter(s => s),
+                description: document.getElementById('description').value
+            };
+            try {
+                if(id) await updateDoc(doc(db, 'tours', id), data);
+                else await addDoc(collection(db, 'tours'), data);
+                document.getElementById('admin-modal').style.display = 'none';
+            } catch (err) {
+                alert("Error saving: " + err.message);
+            }
+        };
+
+        document.getElementById('banner-form').onsubmit = async (e) => {
+            e.preventDefault();
+            try {
+                await setDoc(doc(db, 'settings', 'offers'), {
+                    text: document.getElementById('banner-text').value,
+                    color: document.getElementById('banner-color').value,
+                    active: document.getElementById('banner-status').value === 'active',
+                    updatedAt: new Date().toISOString()
+                });
+                alert('Banner updated!');
+            } catch (err) { alert(err.message); }
+        };
+
+        document.getElementById('seed-btn').onclick = async () => {
+            const samples = [
+                { 
+                    title: "Premium Maasai Mara Safari", 
+                    category: "safari", 
+                    location: "Maasai Mara", 
+                    image: "destination-mara.png", 
+                    price: "KSH 45,000", 
+                    duration: "3 Days, 2 Nights", 
+                    description: "Experience the magic of the wild. Witness the Great Migration and enjoy luxury tented camps.",
+                    inclusions: ["Game drives in open-roof vans", "Full board accommodation", "Park entry fees", "Professional guide"],
+                    exclusions: ["Soft drinks & alcohol", "Tips for staff", "Personal insurance"],
+                    gallery: ["destination-mara.png", "hero-bg.png"]
+                },
+                { 
+                    title: "Diani Beach Bliss", 
+                    category: "beach", 
+                    location: "Diani", 
+                    image: "destination-diani.png", 
+                    price: "KSH 35,000", 
+                    duration: "4 Days, 3 Nights", 
+                    description: "Relax on the finest white sands in Africa. Enjoy sunset dhow cruises and world-class seafood.",
+                    inclusions: ["Airport transfers", "Half-board meals", "Dhow cruise experience"],
+                    exclusions: ["Flight tickets", "Water sports", "Lunch"],
+                    gallery: ["destination-diani.png", "hero-bg.png"]
+                }
+            ];
+            for(const s of samples) await addDoc(collection(db, 'tours'), s);
+            alert('Cloud seeded with advanced details!');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.KWETU TOURS AND TRAVEL | Authentic African Adventures</title>
+    <meta name="description"
+        content="Discover the beauty of Africa with H.KWETU Tours and Travel. We offer premium safari, beach holidays, and cultural experiences in Kenya and beyond.">
+    <meta name="keywords"
+        content="Kenya Safari, Tours and Travel, H.KWETU, African Tourism, Maasai Mara Tours, Diani Beach Holidays">
+    <link rel="icon" type="image/png" href="WhatsApp_Image_2026-06-06_at_11.18.09-removebg-preview.png">
+    <link rel="stylesheet" href="main_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .logo, .logo-img, .footer-logo {
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="announcement-banner" class="announcement-banner"></div>
+
+    <header id="main-header">
+        <a href="#" class="logo" id="logo">
+            <img src="WhatsApp_Image_2026-06-06_at_11.18.09-removebg-preview.png" alt="H.KWETU TOURS"
+                class="logo-img logo-dark">
+            <img src="WhatsApp_Image_2026-06-06_at_11.18.09-removebg-preview.png" alt="H.KWETU TOURS"
+                class="logo-img logo-light">
+        </a>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#experiences">Experiences</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact" class="btn-nav">Book Now</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-toggle" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>The Soul of Africa,<br>One Journey at a Time</h1>
+                <p>Curated travel experiences that connect you with the heart of local culture, untamed wildlife, and
+                    breathtaking landscapes.</p>
+                <div class="hero-search">
+                    <input type="text" id="dest-search" placeholder="Search your dream destination...">
+                </div>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>120+</h3>
+                <p>Hidden Gems</p>
+            </div>
+            <div class="stat-item">
+                <h3>5k+</h3>
+                <p>Happy Travelers</p>
+            </div>
+        </div>
+
+        <section id="destinations">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Our Top Packages</h2>
+                    <p>Discover our most popular curated journeys. From rugged adventures to luxury escapes.</p>
+                </div>
+
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all">All Packages</button>
+                    <button class="filter-btn" data-filter="safari">Wild Safaris</button>
+                    <button class="filter-btn" data-filter="beach">Beach Escapes</button>
+                    <button class="filter-btn" data-filter="adventure">Adventure</button>
+                    <button class="filter-btn" data-filter="culture">Culture</button>
+                </div>
+
+                <div class="experience-grid" id="destination-grid">
+                    <!-- Tours will be rendered here by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <section id="experiences" class="bg-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Why Travel With Us?</h2>
+                    <p>We don't just book trips; we create memories that last a lifetime.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-item reveal">
+                        <i class="fas fa-guarantee"></i>
+                        <h3>Expert Guides</h3>
+                        <p>Locally born and raised guides with deep knowledge of terrain and wildlife.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safe & Secure</h3>
+                        <p>Your safety is our priority. We follow international travel standards.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fas fa-heart"></i>
+                        <h3>Tailor-Made</h3>
+                        <p>Personalized itineraries designed specifically for your interests.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="bg-alt">
+            <div class="container text-center">
+                <div class="section-header reveal">
+                    <h2>Adventure Gallery</h2>
+                    <p>Real moments from our recent expeditions across the continent.</p>
+                </div>
+                <div class="reveal">
+                    <button id="open-gallery-btn" class="btn"><i class="fas fa-images"></i> View Full Gallery</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Modal -->
+        <div id="gallery-modal" class="modal">
+            <div class="modal-content gallery-modal-content">
+                <span class="close-gallery">&times;</span>
+                <div class="container">
+                    <div class="section-header" style="margin-top: 50px;">
+                        <h2>Our Adventure Chronicles</h2>
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="gallery-item"><img src="destination-mara.png" alt="Wildlife"></div>
+                        <div class="gallery-item"><img src="destination-diani.png" alt="Beach"></div>
+                        <div class="gallery-item"><img src="destination-amboseli.png" alt="Mountain"></div>
+                        <div class="gallery-item"><img src="exp-culture.png" alt="Culture"></div>
+                        <div class="gallery-item"><img src="exp-adventure.png" alt="Adventure"></div>
+                        <div class="gallery-item"><img src="hero-bg.png" alt="Safari"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Voice of Our Travelers</h2>
+                    <p>Don't take our word for it. Here's what our global community has to say.</p>
+                </div>
+                <div class="testimonial-slider">
+                    <div class="testimonial-item reveal">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"The Maasai Mara safari was life-changing. Everything from the logistics to the guiding was
+                            flawless. H.KWETU is world-class!"</p>
+                        <div class="client-info">
+                            <h4>Sarah Mitchell</h4>
+                            <span>United Kingdom</span>
+                        </div>
+                    </div>
+                    <!-- More can be added -->
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="bg-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Traveler FAQ</h2>
+                    <p>Everything you need to know before you embark on your African journey.</p>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item reveal">
+                        <div class="faq-question">What is the best time to visit for a Safari? <i
+                                class="fas fa-plus"></i></div>
+                        <div class="faq-answer">The best safari weather is during the dry season (June to October) when
+                            wildlife gathers around water sources, though the "Green Season" also offers beautiful
+                            calving sights.</div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-question">Do I need specific vaccinations? <i class="fas fa-plus"></i></div>
+                        <div class="faq-answer">Vaccination requirements vary. We generally recommend Yellow Fever and
+                            Malaria prophylaxis, but please consult your local travel clinic 6 weeks before departure.
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-question">Are the tours family-friendly? <i class="fas fa-plus"></i></div>
+                        <div class="faq-answer">Yes! We offer specifically tailored "Family Safari" packages with
+                            kid-friendly activities and accommodations.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="newsletter">
+            <div class="container newsletter-box">
+                <div class="newsletter-content reveal">
+                    <h2>Join Our Inner Circle</h2>
+                    <p>Subscribe to receive exclusive travel deals, hidden gem guides, and updates from H.KWETU.</p>
+                    <form id="newsletter-form">
+                        <input type="email" placeholder="Your best email address..." required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="contact-container">
+                <div class="section-header reveal">
+                    <h2>Start Your Journey</h2>
+                    <p>Ready to explore? Send us a message and our travel designers will craft your perfect itinerary.
+                    </p>
+                </div>
+                <form id="contact-form" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name" aria-label="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" aria-label="Email Address" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select aria-label="Select Destination" required>
+                            <option value="">Select Destination</option>
+                            <option value="mara">Maasai Mara</option>
+                            <option value="diani">Diani Beach</option>
+                            <option value="amboseli">Amboseli</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Tell us about your dream trip..." rows="5" aria-label="Trip Details"
+                            id="trip-desc" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tour Modal -->
+    <div id="tour-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-details">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <div class="social-float-group">
+        <a href="https://wa.me/254700000000" class="float-btn whatsapp" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="https://instagram.com/hkwetutours" class="float-btn instagram" target="_blank" rel="noopener">
+            <i class="fab fa-instagram"></i>
+            <span class="tooltip">Instagram</span>
+        </a>
+    </div>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="container badge-grid">
+            <div class="badge-item">
+                <i class="fas fa-certificate"></i>
+                <span>KATO Member</span>
+            </div>
+            <div class="badge-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>TRA Licensed</span>
+            </div>
+            <div class="badge-item">
+                <i class="fab fa-tripadvisor"></i>
+                <span>TripAdvisor Rated</span>
+            </div>
+            <div class="badge-item">
+                <i class="fas fa-medal"></i>
+                <span>Local Experts</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center; padding: 40px;">
+            <div class="success-icon">
+                <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+            </div>
+            <h2>Inquiry Sent!</h2>
+            <p>Our travel specialist will contact you shortly to finalize your adventure.</p>
+            <button class="btn" style="margin-top: 30px;" onclick="document.getElementById('success-modal').style.display='none'">Awesome</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <img src="WhatsApp_Image_2026-06-06_at_11.18.09-removebg-preview.png" alt="H.KWETU TOURS"
+                class="footer-logo">
+            <p class="footer-text">Your gateway to authentic African adventures. Local expertise, international
+                standards.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Visit our Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Visit our Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Visit our LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 H.KWETU TOURS AND TRAVEL. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
